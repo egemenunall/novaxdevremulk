@@ -78,14 +78,16 @@ export function ListingCard({ listing }: ListingCardProps) {
             </p>
             
             <div className="flex items-end justify-between pt-2.5 border-t border-gray-100">
-              <div className="flex flex-col">
-                <span className="text-xs text-gray-500 mb-1">Fiyat</span>
-                <span className="text-xl sm:text-2xl font-bold bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent group-hover:from-blue-600 group-hover:to-blue-800 transition-all duration-300">
-                  {listing.price != null ? `₺${listing.price.toLocaleString('tr-TR')}` : 'Fiyat için iletişime geçin'}
-                </span>
-              </div>
+              {listing.price != null && (
+                <div className="flex flex-col">
+                  <span className="text-xs text-gray-500 mb-1">Fiyat</span>
+                  <span className="text-xl sm:text-2xl font-bold bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent group-hover:from-blue-600 group-hover:to-blue-800 transition-all duration-300">
+                    ₺{listing.price.toLocaleString('tr-TR')}
+                  </span>
+                </div>
+              )}
               
-              <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-500">
+              <div className="flex items-center gap-1.5 text-xs text-gray-500">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>

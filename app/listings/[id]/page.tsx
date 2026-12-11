@@ -68,9 +68,11 @@ export default async function ListingPage({ params }: ListingPageProps) {
                 </h1>
               </div>
               <div className="text-right">
-                <p className="text-3xl font-bold text-[#111]">
-                  {listing.price != null ? `₺${listing.price.toLocaleString('tr-TR')}` : 'Fiyat için iletişime geçin'}
-                </p>
+                {listing.price != null && (
+                  <p className="text-3xl font-bold text-[#111]">
+                    ₺{listing.price.toLocaleString('tr-TR')}
+                  </p>
+                )}
                 <p className="text-sm text-gray-600 mt-1">
                   {listing.period || 'Dönem bilgisi güncelleniyor'}
                 </p>
