@@ -50,7 +50,7 @@ export default function AdminListingForm({
     if (listing) {
       setName(listing.name);
       setDescription(listing.description);
-      setPrice(listing.price.toString());
+      setPrice(listing.price != null ? listing.price.toString() : '');
       setPeriod(listing.period);
       setListingDate(listing.listing_date);
       setIsFeatured(listing.is_featured || false);
@@ -353,13 +353,12 @@ export default function AdminListingForm({
           {/* Fiyat */}
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">
-              Fiyat (₺) *
+              Fiyat (₺) (opsiyonel)
             </label>
             <input
               type="number"
               value={price}
               onChange={(e) => setPrice(e.target.value)}
-              required
               min="0"
               step="0.01"
               className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"

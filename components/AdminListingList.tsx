@@ -186,7 +186,7 @@ export default function AdminListingList({
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="text-sm text-gray-900">
-                    ₺{listing.price.toLocaleString('tr-TR')}
+                    {listing.price != null ? `₺${listing.price.toLocaleString('tr-TR')}` : 'Belirtilmemiş'}
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">

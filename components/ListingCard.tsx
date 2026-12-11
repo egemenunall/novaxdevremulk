@@ -81,7 +81,7 @@ export function ListingCard({ listing }: ListingCardProps) {
               <div className="flex flex-col">
                 <span className="text-xs text-gray-500 mb-1">Fiyat</span>
                 <span className="text-xl sm:text-2xl font-bold bg-linear-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent group-hover:from-blue-600 group-hover:to-blue-800 transition-all duration-300">
-                  ₺{listing.price.toLocaleString('tr-TR')}
+                  {listing.price != null ? `₺${listing.price.toLocaleString('tr-TR')}` : 'Fiyat için iletişime geçin'}
                 </span>
               </div>
               

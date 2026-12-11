@@ -73,9 +73,12 @@ export async function POST(request: NextRequest) {
     // Normal ilan oluşturma
     const { name, description, price, period, listing_date, is_featured, details } = body;
 
-    if (!name || !description || price === undefined || price === null || !period || !listing_date) {
+    if (!name || !description || !period || !listing_date) {
       return NextResponse.json({ error: 'Eksik alanlar' }, { status: 400 });
     }
+
+    // Fiyat opsiyonel: boş bırakılırsa null kaydedilir
+    const parsedPrice = price === '' || price === undefined || price === null ? null : parseFloat(price);
 
     const { data: listing, error } = await supabaseAdmin
       .from('listings')
@@ -83,7 +86,7 @@ export async function POST(request: NextRequest) {
         {
           name,
           description,
-          price: parseFloat(price),
+          price: Number.isNaN(parsedPrice) ? null : parsedPrice,
           period,
           listing_date,
           is_featured: Boolean(is_featured),

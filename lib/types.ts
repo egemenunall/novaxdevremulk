@@ -4,7 +4,7 @@ export interface Listing {
   id: string;
   name: string;
   description: string;
-  price: number;
+  price: number | null; // Fiyatı olmayan ilanlarda null
   period: string;
   listing_date: string; // ISO date string
   is_featured: boolean;
